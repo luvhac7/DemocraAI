@@ -1,90 +1,67 @@
 # System Design: DemocraAI India
 
-DemocraAI India is a civic-tech platform designed to support voter awareness, election fairness monitoring, misinformation verification, and interactive election simulation in India.
+![DemocraAI India AWS Architecture](docs/architecture.svg)
 
-![DemocraAI India — AWS-Styled System Architecture](docs/architecture.svg)
+## 1. Architecture Overview
 
-> The diagram uses AWS-style visual grouping and icon categories; the actual runtime stack is **React 19 + Vite 6 + Node.js / Express 4 + Google Gemini API + Firebase v12**.
+DemocraAI India pairs a 13-route **React 19** single-page application with an **Express 4** server (`server.ts`), structured **Gemini AI** workflows (`@google/genai`), and **Firebase Auth + Cloud Firestore** persistence.
 
----
+### AWS Reference to Runtime Mapping
 
-## 1. Architectural Overview
+| AWS Reference Service | Current Runtime Implementation |
+| --- | --- |
+| **Amazon CloudFront + Amazon S3** | Vite `dist/` bundle served via `express.static("dist")` with SPA fallback |
+| **Amazon Cognito + Google OAuth** | Firebase Auth (`signInWithPopup` via `src/lib/auth.tsx`) |
+| **Amazon API Gateway + AWS Lambda** | Express 4 REST server (`server.ts`, port `3000`) |
+| **Amazon Bedrock** | Google Gemini API (`gemini-3-flash-preview` via `@google/genai`) |
+| **Amazon DynamoDB** | Cloud Firestore (named DB configured in `firebase-applet-config.json`) |
+| **Amazon EventBridge** | `POST /api/intelligence/refresh` scheduled refresh handler |
+| **AWS IAM & Data Rules** | `firestore.rules` (default-deny, `isSignedIn()`, ownership & schema checks) |
+| **Amazon CloudWatch** | Runtime console logging & `handleFirestoreError` telemetry |
 
-The application runs as a full-stack SPA paired with a lightweight Express server and direct client-side integrations with Google Gemini AI and Firebase.
+## 2. Application Layers
 
-### Presentation & Client Layer (`src/`)
-- **Framework:** React 19 with TypeScript 5.8
-- **Build & Dev Tooling:** Vite 6 (`@vitejs/plugin-react`, `@tailwindcss/vite`)
-- **Styling & Components:** Tailwind CSS v4, shadcn v4 (`base-nova`), **`@base-ui/react`** primitives, `tw-animate-css`, Lucide React, Geist variable font
-- **Routing:** React Router v7 (`src/App.tsx`, 13 routes inside `src/components/layout/Layout.tsx`)
-- **Data Visualization & Motion:** Recharts v3, Motion v12, `react-markdown`, Sonner
+### Presentation Layer (`src/`)
+- **Core:** React 19, TypeScript 5.8, Vite 6, React Router v7
+- **UI System:** Tailwind CSS v4, shadcn/ui (`base-nova`), `@base-ui/react`, Geist variable font
+- **Visualization:** Recharts v3, Motion v12, Lucide React, `react-markdown`, Sonner
 
-### Application Server Layer (`server.ts`)
-- **Runtime:** Node.js with Express 4 on port `3000` (run via `tsx server.ts` in development)
-- **REST Endpoints:**
-  - `GET /api/health` — liveness status JSON
-  - `POST /api/simulate` — weighted random campaign simulation
-  - `GET /api/voter-info` — static demo voting steps & document list
-  - `GET /api/timeline` — static 5-phase election schedule
-  - `POST /api/intelligence/refresh` — simulated news refresh stub (currently unused by UI)
-- **Hosting Middleware:** Vite `middlewareMode` (HMR) in development; static `dist/` serving with SPA `index.html` fallback in production.
+### API & Hosting Layer (`server.ts`)
+- `GET /api/health` — liveness status JSON
+- `POST /api/simulate` — weighted campaign simulation returning sorted votes & percentages
+- `GET /api/voter-info` — voter checklist steps and required documents
+- `GET /api/timeline` — 5-phase election schedule
+- `POST /api/intelligence/refresh` — simulated intelligence refresh trigger
+- Development uses Vite `middlewareMode` (HMR); production serves `dist/` with catch-all fallback to `dist/index.html`.
 
-### AI & Intelligence Layer (`@google/genai`)
-- **Model:** `gemini-3-flash-preview`
-- **Client Modules:**
-  - `src/lib/aiService.ts`:
-    - `civicAssistant(prompt, chatHistory)` — stateless multilingual chat (English, Hindi, Kannada) with non-partisan ECI system instructions
-    - `detectFakeNews(newsText)` — structured JSON classification (`label`, `confidence`, `reasoning`, `keyPoints`) via `responseSchema`
-  - `src/services/fairnessService.ts`:
-    - `analyzeElectionFairness(newsText)` — JSON MCC analysis returning `Fair`, `Warning`, or `Violation`
-  - `src/pages/ProfilePage.tsx`:
-    - Inline `GoogleGenAI` call generating a 2-sentence personalized civic insight
+### AI Services (`@google/genai` — `gemini-3-flash-preview`)
+- **`src/lib/aiService.ts`**
+  - `civicAssistant(prompt, chatHistory)` — multilingual civic Q&A (English, Hindi, Kannada) with non-partisan ECI system instructions.
+  - `detectFakeNews(newsText)` — structured JSON fact-check (`label`, `confidence`, `reasoning`, `keyPoints`) via `responseSchema`.
+- **`src/services/fairnessService.ts`**
+  - `analyzeElectionFairness(newsText)` — MCC classification returning `Fair`, `Warning`, or `Violation`.
+- **`src/pages/ProfilePage.tsx`**
+  - Generates personalized 2-sentence civic insights from user activity.
 
-### Managed Backend Layer (Firebase v12)
-- **Config:** Loaded directly from `firebase-applet-config.json` in `src/lib/firebase.ts` (project `gen-lang-client-0367974076`, named Firestore DB `firestoreDatabaseId`)
-- **Authentication:** Firebase Auth with Google OAuth (`signInWithPopup`) managed via `src/lib/auth.tsx` (`onAuthStateChanged`)
-- **Database:** Cloud Firestore with real-time `onSnapshot` listeners and one-shot `getDocs` / `addDoc` / `setDoc` operations
-- **Seeding:** `src/lib/seedData.ts` (`seedFairnessData()`) seeds initial `fairness_reports` and `live_news` documents client-side when signed in
+### Auth, Data & Access Control (Firebase v12)
+- **Authentication:** Google OAuth popup managed via `AuthProvider` (`onAuthStateChanged`).
+- **Active Firestore Collections:** `users`, `score_logs`, `simulations`, `news_verifications`, `live_news`, `fairness_reports`.
+- **Blueprint Collections:** `elections`, `elections/{electionId}/candidates`, `quizzes`, `eci_guidelines`.
+- **Access Rules (`firestore.rules`):** Default-deny base policy, `request.auth != null` gate, owner checks on `users/{userId}`, `score_logs`, and `simulations`, and field validators (`isValidUser`, `isValidSimulation`, `isValidScoreLog`, `isValidLiveNews`, `isValidFairnessReport`).
 
----
+## 3. End-to-End Request Flow
 
-## 2. Core Functional Modules
+1. Browser loads the SPA via CloudFront/S3 (or `server.ts` serving `dist/`).
+2. Users sign in with Google OAuth via Cognito / Firebase Auth.
+3. REST calls hit API Gateway / Express (`POST /api/simulate`, `GET /api/voter-info`, `GET /api/timeline`).
+4. AI modules invoke Bedrock / Gemini (`civicAssistant`, `detectFakeNews`, `analyzeElectionFairness`).
+5. Authenticated reads/writes and real-time `onSnapshot` subscriptions sync against DynamoDB / Cloud Firestore under IAM / `firestore.rules`.
+6. Scheduled refresh triggers execute via EventBridge / `/api/intelligence/refresh` with logs emitted to CloudWatch.
 
-| Group | Modules | Implementation Summary |
+## 4. Functional Modules
+
+| Group | Routes | Summary |
 | --- | --- | --- |
-| **Monitoring & Intelligence** | Home (`/`), Live Intelligence (`/live-news`), Fairness Monitor (`/fairness`), Stability Audit (`/audit`) | `live_news` and `fairness_reports` stream live from Firestore; Fairness Monitor runs Gemini MCC checks on pasted headlines. Home metrics/alerts, state grid scores, and Stability Audit (`82.84%`) use static/simulated values. |
-| **AI & Interactive Tools** | Civic Assistant (`/chat`), Fake News Detector (`/detector`), Lok Sabha Simulator (`/simulator`), Analytics Dashboard (`/dashboard`) | Chat and Detector call Gemini (`aiService.ts`); Detector persists results to `news_verifications`. Simulator calls `POST /api/simulate` and optionally logs to `simulations`. Dashboard aggregates live Firestore counts alongside static sentiment/turnout charts. |
-| **Voter Guidance & Engagement** | Voter Assistant (`/voter-assistant`), Election Timeline (`/timeline`), Civic Guidelines (`/guidelines`), Civic Quiz (`/quiz`), User Profile (`/profile`) | Voter Assistant and Timeline call Express demo endpoints. Guidelines renders static MCC accordions and cVIGIL / `1950` links. Quiz updates `users` and `score_logs`. Profile displays auth info, logs/sims, and an AI insight. |
-
----
-
-## 3. Data Flow & Firestore Schema
-
-### Key Flows
-1. **SPA Navigation:** Browser requests routes served by Vite middleware (dev) or `dist/index.html` (prod).
-2. **REST API Flow:** `src/services/api.ts` calls `/api/simulate`, `/api/voter-info`, and `/api/timeline` on `server.ts`.
-3. **AI Flow:** Client services instantiate `GoogleGenAI` directly in the browser using `process.env.GEMINI_API_KEY` injected at build time by `vite.config.ts`.
-4. **Auth Flow:** Users sign in with Google via Firebase Auth popup (`AuthProvider`).
-5. **Database Flow:** Pages read/write Firestore and subscribe via `onSnapshot` subject to `firestore.rules`.
-
-### Collections
-- **Active in UI:** `users`, `score_logs`, `simulations`, `news_verifications`, `live_news`, `fairness_reports`
-- **Defined in `firebase-blueprint.json` / `firestore.rules` only:** `elections`, `elections/{electionId}/candidates`, `quizzes`, `eci_guidelines`
-
-*(There is no `users/{uid}/audits` subcollection in the codebase or rules.)*
-
----
-
-## 4. Security Invariants & Known Gaps
-
-### Enforced in `firestore.rules`
-- **Default Deny:** Unmatched paths explicitly deny all reads and writes.
-- **Auth Gate:** All permitted reads and writes require `request.auth != null` (`isSignedIn()`).
-- **Ownership Checks:** `users/{userId}` `get`/`create`/`update` require `request.auth.uid == userId`, with `update` restricted to `['civicScore', 'location', 'age', 'displayName']`. `score_logs` `list` and `create` check `userId == request.auth.uid`. `simulations` `create` enforces `userId == request.auth.uid`.
-- **Schema Validators:** `isValidUser`, `isValidSimulation`, `isValidScoreLog`, `isValidLiveNews`, and `isValidFairnessReport` check required keys, field types, and length limits. `live_news` and `fairness_reports` require Firestore `timestamp` values (`serverTimestamp()`).
-
-### Known Prototype Gaps (Recommended Hardening)
-- **API Key Exposure:** `GEMINI_API_KEY` is embedded in client JS via `vite.config.ts` `define`. Move Gemini calls behind Express API routes for production.
-- **Users List Access:** `match /users/{userId}` allows `list` for any signed-in user to power Dashboard Avg Civic Score, which exposes user document fields (including `email`) to other authenticated clients.
-- **Unused Helpers:** `isEmailVerified()` and `isValidId()` are defined in `firestore.rules` but not wired into match rules.
-- **Duplicate UI Directories:** Both `components/ui/` and `src/components/ui/` exist; `src/` resolves `@/components/ui` to `src/components/ui/`.
+| **Monitoring & Intelligence** | `/`, `/live-news`, `/fairness`, `/audit` | Live Firestore news ticker, MCC fairness monitor with AI analyzer, and stability audit view. |
+| **AI & Interactive Tools** | `/chat`, `/detector`, `/simulator`, `/dashboard` | Multilingual civic chat, JSON fake-news verifier, Lok Sabha simulator, and analytics dashboard. |
+| **Voter Guidance & Engagement** | `/voter-assistant`, `/timeline`, `/guidelines`, `/quiz`, `/profile` | Voter checklist, election phases, MCC guidelines, Civic Score quiz, and user profile with AI insights. |

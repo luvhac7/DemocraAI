@@ -1,297 +1,380 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1200" viewBox="0 0 1680 1200" role="img" aria-label="DemocraAI India AWS-Styled System Architecture">
-<defs>
-  <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="120%">
-    <feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#0F172A" flood-opacity="0.06"/>
-  </filter>
-  <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-    <circle cx="1.5" cy="1.5" r="0.9" fill="#DCE3EC"/>
-  </pattern>
-  <marker id="arr-ink" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#232F3E"/></marker>
-  <marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#ED7100"/></marker>
-  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#01A88D"/></marker>
-  <marker id="arr-red" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#DD344C"/></marker>
-  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#3B48CC"/></marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#545B64"/></marker>
-</defs>
-<rect width="1680" height="1200" fill="#F8FAFC"/>
-<rect x="0" y="84" width="1680" height="1116" fill="url(#dotGrid)" opacity="0.65"/>
-<rect x="0" y="0" width="1680" height="80" fill="#232F3E"/>
-<rect x="0" y="80" width="1680" height="4" fill="#FF9900"/>
-<g transform="translate(36,16)">
-  <rect width="48" height="48" rx="8" fill="#161E2D" stroke="#FF9900" stroke-width="1.5"/>
-  <polygon points="24,10 38,18 24,26 10,18" fill="#FF9900" opacity="0.95"/>
-  <polygon points="10,18 24,26 24,39 10,31" fill="#147EBA" opacity="0.95"/>
-  <polygon points="38,18 24,26 24,39 38,31" fill="#01A88D" opacity="0.95"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" role="img" aria-labelledby="title desc">
+  <title id="title">DemocraAI India AWS Architecture</title>
+  <desc id="desc">DemocraAI India AWS Reference Architecture featuring CloudFront, S3, Cognito, API Gateway, Lambda, Bedrock, DynamoDB, EventBridge, CloudWatch, IAM, and the platform's civic intelligence modules.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#232F3E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#545B64" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1400" height="800" fill="#FFFFFF"/>
+
+  <!-- ======================== LEFT: CLIENT LAYER ======================== -->
+  <rect x="28" y="34" width="182" height="732" fill="#FFFFFF" stroke="#879596" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="119" y="64" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="600" fill="#232F3E">Client Layer</text>
+
+  <!-- DemocraAI Web UI -->
+  <g transform="translate(91,400)">
+  <rect x="3" y="2" width="50" height="34" rx="2.5" fill="#FFFFFF" stroke="#232F3E" stroke-width="2.2"/>
+  <rect x="8" y="7" width="40" height="22" fill="none" stroke="#232F3E" stroke-width="1.8"/>
+  <line x1="13" y1="14" x2="29" y2="14" stroke="#ED7100" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="13" y1="20" x2="36" y2="20" stroke="#232F3E" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="13" y1="25" x2="26" y2="25" stroke="#01A88D" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="42" cy="14" r="2.5" fill="#01A88D"/>
+  <line x1="22" y1="36" x2="22" y2="43" stroke="#232F3E" stroke-width="2.2"/>
+  <line x1="34" y1="36" x2="34" y2="43" stroke="#232F3E" stroke-width="2.2"/>
+  <line x1="14" y1="43" x2="42" y2="43" stroke="#232F3E" stroke-width="2.4" stroke-linecap="round"/>
 </g>
-<text x="100" y="38" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="22" font-weight="800" fill="#FFFFFF" letter-spacing="-0.2">DemocraAI India — System Architecture</text>
-<text x="100" y="60" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="400" fill="#CBD5E1">AWS-Styled Reference Diagram · User Layer, Frontend Tools, Express API Server, Google Gemini AI &amp; Firebase Backend</text>
-<rect x="1310" y="21" width="334" height="38" rx="6" fill="#161E2D" stroke="#3B4758" stroke-width="1"/>
-<text x="1477" y="37" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="700" fill="#FF9900">ACTUAL CLOUD / RUNTIME STACK</text>
-<text x="1477" y="51" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" fill="#E2E8F0">React 19 · Vite 6 · Express 4 · Gemini 3 · Firebase 12</text>
-<rect x="36" y="100" width="1608" height="108" rx="6" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.8" />
-<rect x="36" y="100" width="26" height="26" rx="5" fill="#232F3E"/>
-<g transform="translate(41.00,105.00) scale(0.6667)"><circle cx="9.2" cy="8.2" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.2 19.2c0-2.9 2.7-4.9 6-4.9s6 2 6 4.9" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="9.2" r="2.3" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 14.6c2.6 0 4.5 1.5 4.5 3.9" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="70" y="118" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#232F3E">User Layer — Actors &amp; Entry Personas</text>
-<text x="341" y="117.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="500" fill="#64748B">Non-partisan civic guidance, monitoring, simulation &amp; fact-checking</text>
-<rect x="1432.0" y="106" width="202.0" height="17" rx="3.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1533.0" y="117.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#545B64">Browser SPA  ·  Desktop &amp; Mobile</text>
-<rect x="58" y="136" width="376" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/><rect x="70" y="146" width="38" height="38" rx="6" fill="#232F3E"/><g transform="translate(79.00,155.00) scale(0.8333)"><circle cx="12" cy="8" r="3.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5c0-3.3 3.1-5.6 7-5.6s7 2.3 7 5.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="118" y="156" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E293B">Citizens &amp; Voters</text><text x="118" y="171" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#475569">Guidelines, Voter Guide, Timeline</text><text x="118" y="185" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" fill="#64748B">Browse public routes without sign-in</text>
-<rect x="454" y="136" width="376" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/><rect x="466" y="146" width="38" height="38" rx="6" fill="#01A88D"/><g transform="translate(475.00,155.00) scale(0.8333)"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5H6.5a2 2 0 0 1-2-2v-8z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="10.5" r=".7" fill="#FFFFFF" stroke="none"/><circle cx="12" cy="10.5" r=".7" fill="#FFFFFF" stroke="none"/><circle cx="15" cy="10.5" r=".7" fill="#FFFFFF" stroke="none"/></g><text x="514" y="156" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E293B">Fact-Check &amp; AI Users</text><text x="514" y="171" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#475569">Civic Assistant &amp; News Verifier</text><text x="514" y="185" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" fill="#64748B">EN / HI / KN Q&amp;A; news check needs login</text>
-<rect x="850" y="136" width="376" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/><rect x="862" y="146" width="38" height="38" rx="6" fill="#0073BB"/><g transform="translate(871.00,155.00) scale(0.8333)"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 15v-3M12 15V9M16 15v-4.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="910" y="156" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E293B">Analysts &amp; Observers</text><text x="910" y="171" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#475569">Fairness, Live News &amp; Simulator</text><text x="910" y="185" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" fill="#64748B">MCC review, charts, seat projections</text>
-<rect x="1246" y="136" width="376" height="58" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/><rect x="1258" y="146" width="38" height="38" rx="6" fill="#DD344C"/><g transform="translate(1267.00,155.00) scale(0.8333)"><path d="M12 3l7.2 3v5.4c0 4.5-3.1 8.4-7.2 9.6-4.1-1.2-7.2-5.1-7.2-9.6V6L12 3z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10.2" r="2.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 16c.7-1.6 2-2.4 3.5-2.4s2.8.8 3.5 2.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1306" y="156" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#1E293B">Authenticated Users</text><text x="1306" y="171" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="600" fill="#475569">Google OAuth · Profile &amp; Quiz</text><text x="1306" y="185" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" fill="#64748B">Civic Score, logs &amp; saved simulations</text>
-<line x1="246.0" y1="208" x2="246.0" y2="244" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arr-ink)"/>
-<line x1="642.0" y1="208" x2="642.0" y2="244" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arr-ink)"/>
-<line x1="1038.0" y1="208" x2="1038.0" y2="244" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arr-ink)"/>
-<line x1="1434.0" y1="208" x2="1434.0" y2="244" stroke="#232F3E" stroke-width="1.6" marker-end="url(#arr-ink)"/>
-<rect x="698" y="216" width="284" height="20" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/><text x="850" y="229.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.6" font-weight="700" fill="#232F3E">HTTPS · Browser SPA Navigation (React Router v7)</text>
-<circle cx="706.0" cy="226.0" r="9.5" fill="#232F3E" stroke="#FFFFFF" stroke-width="1.6"/><text x="706.0" y="229.4" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">1</text>
-<rect x="36" y="248" width="1608" height="424" rx="6" fill="#F2F8FC" stroke="#0073BB" stroke-width="1.8" />
-<rect x="36" y="248" width="26" height="26" rx="5" fill="#0073BB"/>
-<g transform="translate(41.00,253.00) scale(0.6667)"><circle cx="12" cy="12" r="8.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="12" cy="12" rx="3.8" ry="8.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 9.4h15.6M4.2 14.6h15.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="70" y="266" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#0073BB">Presentation &amp; Feature Layer — React 19 SPA (13 Routes)</text>
-<text x="478" y="265.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="500" fill="#64748B">Tools &amp; interactive modules exposed to the user</text>
-<rect x="1322.8" y="254" width="311.2" height="17" rx="3.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1478.4" y="265.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#545B64">src/App.tsx  ·  Layout.tsx (Sidebar + Mobile Sheet)</text>
-<rect x="54" y="286" width="1572" height="92" rx="6" fill="#FFFFFF" stroke="#147EBA" stroke-width="1.8" stroke-dasharray="6,4"/>
-<rect x="54" y="286" width="26" height="26" rx="5" fill="#147EBA"/>
-<g transform="translate(59.00,291.00) scale(0.6667)"><path d="M12 3l7.4 3v5.3c0 4.5-3.1 8.5-7.4 9.7-4.3-1.2-7.4-5.2-7.4-9.7V6L12 3z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 12.1l2.2 2.2 4.3-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="88" y="304" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#147EBA">Monitoring &amp; Intelligence Tools</text>
-<text x="323" y="303.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="500" fill="#64748B">Live Firestore feeds, MCC tracking &amp; platform audit view</text>
-<rect x="70.0" y="317.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="80.0" y="324.5" width="38" height="38" rx="6" fill="#147EBA"/>
-<g transform="translate(88.50,333.00) scale(0.8750)"><path d="M3.5 11.2L12 4l8.5 7.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9.8V19.5h12V9.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19.5v-5h4v5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="126.0" y="337.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Home &amp; National Fidelity</text>
-<text x="126.0" y="351.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/  ·  Home.tsx</text>
-<text x="126.0" y="365.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">Hero, live news ticker, alerts</text>
-<rect x="396.8" y="325.0" width="33.2" height="14" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="413.4" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="358.4" y="325.0" width="33.2" height="14" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="375.0" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<rect x="459.0" y="317.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="469.0" y="324.5" width="38" height="38" rx="6" fill="#147EBA"/>
-<g transform="translate(477.50,333.00) scale(0.8750)"><polygon points="13 2.8 4.8 13.5 11.5 13.5 10.7 21.2 19.2 10.5 12.5 10.5 13 2.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="515.0" y="337.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Live Intelligence Feed</text>
-<text x="515.0" y="351.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/live-news  ·  LiveNewsPage.tsx</text>
-<text x="515.0" y="365.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">Searchable live_news &amp; trends</text>
-<rect x="785.8" y="325.0" width="33.2" height="14" rx="3.5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.9"/><text x="802.4" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#1E40AF">SEED</text>
-<rect x="747.4" y="325.0" width="33.2" height="14" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="764.0" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<rect x="848.0" y="317.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="858.0" y="324.5" width="38" height="38" rx="6" fill="#01A88D"/>
-<g transform="translate(866.50,333.00) scale(0.8750)"><path d="M12 3l7.4 3v5.3c0 4.5-3.1 8.5-7.4 9.7-4.3-1.2-7.4-5.2-7.4-9.7V6L12 3z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 12.1l2.2 2.2 4.3-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="904.0" y="337.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Election Fairness Monitor</text>
-<text x="904.0" y="351.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/fairness  ·  FairnessDashboard.tsx</text>
-<text x="904.0" y="365.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">MCC reports + AI intel analyzer</text>
-<rect x="1176.0" y="325.0" width="32.0" height="14" rx="3.5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/><text x="1192.0" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#115E59">AI</text>
-<rect x="1138.8" y="325.0" width="33.2" height="14" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="1155.4" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<rect x="1237.0" y="317.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="1247.0" y="324.5" width="38" height="38" rx="6" fill="#64748B"/>
-<g transform="translate(1255.50,333.00) scale(0.8750)"><rect x="5.5" y="4.5" width="13" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.2 4.5v-1a1 1 0 0 1 1-1h3.6a1 1 0 0 1 1 1v1" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 11.2h6.4M8.8 14.8h4.2M8.8 8h2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="1293.0" y="337.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">AI Stability Audit</text>
-<text x="1293.0" y="351.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/audit  ·  EvaluationPage.tsx</text>
-<text x="1293.0" y="365.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">Hardcoded audit scores (82.84%)</text>
-<rect x="1553.2" y="325.0" width="43.8" height="14" rx="3.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.9"/><text x="1575.1" y="334.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#334155">STATIC</text>
-<rect x="54" y="388" width="1572" height="92" rx="6" fill="#FFFFFF" stroke="#01A88D" stroke-width="1.8" stroke-dasharray="6,4"/>
-<rect x="54" y="388" width="26" height="26" rx="5" fill="#01A88D"/>
-<g transform="translate(59.00,393.00) scale(0.6667)"><rect x="6.8" y="6.8" width="10.4" height="10.4" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3v3.8M12 17.2V21M3 12h3.8M17.2 12H21M7.8 3.6v3.2M16.2 3.6v3.2M7.8 17.2v3.2M16.2 17.2v3.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#FFFFFF" stroke="none"/></g>
-<text x="88" y="406" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#01A88D">AI, Simulation &amp; Analytics Tools</text>
-<text x="330" y="405.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="500" fill="#64748B">Gemini-powered assistance, verification, campaign simulation &amp; metrics</text>
-<rect x="70.0" y="419.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="80.0" y="426.5" width="38" height="38" rx="6" fill="#01A88D"/>
-<g transform="translate(88.50,435.00) scale(0.8750)"><path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4.5 3.5V16.5H6.5a2 2 0 0 1-2-2v-8z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="10.5" r=".7" fill="#FFFFFF" stroke="none"/><circle cx="12" cy="10.5" r=".7" fill="#FFFFFF" stroke="none"/><circle cx="15" cy="10.5" r=".7" fill="#FFFFFF" stroke="none"/></g>
-<text x="126.0" y="439.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">AI Civic Assistant</text>
-<text x="126.0" y="453.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/chat  ·  ChatPage.tsx</text>
-<text x="126.0" y="467.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">Stateless chat (EN / HI / KN)</text>
-<rect x="398.0" y="427.0" width="32.0" height="14" rx="3.5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/><text x="414.0" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#115E59">AI</text>
-<rect x="459.0" y="419.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="469.0" y="426.5" width="38" height="38" rx="6" fill="#01A88D"/>
-<g transform="translate(477.50,435.00) scale(0.8750)"><circle cx="10.8" cy="10.8" r="6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.4 15.4l4.4 4.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.4 10.9l1.7 1.7 3.4-3.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="515.0" y="439.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Fake News Detector</text>
-<text x="515.0" y="453.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/detector  ·  NewsPage.tsx</text>
-<text x="515.0" y="467.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">JSON fact-check + saved history</text>
-<rect x="785.8" y="427.0" width="33.2" height="14" rx="3.5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.9"/><text x="802.4" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#9F1239">AUTH</text>
-<rect x="748.6" y="427.0" width="32.0" height="14" rx="3.5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/><text x="764.6" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#115E59">AI</text>
-<rect x="848.0" y="419.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="858.0" y="426.5" width="38" height="38" rx="6" fill="#ED7100"/>
-<g transform="translate(866.50,435.00) scale(0.8750)"><path d="M4 18.5h16" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="5.5" y="11" width="3.2" height="7.5" rx=".5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="10.4" y="6.5" width="3.2" height="12" rx=".5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="15.3" y="9" width="3.2" height="9.5" rx=".5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="904.0" y="439.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Lok Sabha Simulator</text>
-<text x="904.0" y="453.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/simulator  ·  SimulatorPage.tsx</text>
-<text x="904.0" y="467.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">POST /api/simulate + history</text>
-<rect x="1174.8" y="427.0" width="33.2" height="14" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1191.4" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="1136.4" y="427.0" width="33.2" height="14" rx="3.5" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/><text x="1153.0" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#9A3412">REST</text>
-<rect x="1237.0" y="419.0" width="368.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="1247.0" y="426.5" width="38" height="38" rx="6" fill="#3B48CC"/>
-<g transform="translate(1255.50,435.00) scale(0.8750)"><rect x="3.8" y="4.5" width="16.4" height="15" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 15.2l3.1-3.3 2.8 2.2 3.7-4.7" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="1293.0" y="439.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Analytics Dashboard</text>
-<text x="1293.0" y="453.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/dashboard  ·  Dashboard.tsx</text>
-<text x="1293.0" y="467.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">Live Firestore counts + charts</text>
-<rect x="1563.8" y="427.0" width="33.2" height="14" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1580.4" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="1525.4" y="427.0" width="33.2" height="14" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="1542.0" y="436.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<rect x="54" y="490" width="1572" height="92" rx="6" fill="#FFFFFF" stroke="#8C4FFF" stroke-width="1.8" stroke-dasharray="6,4"/>
-<rect x="54" y="490" width="26" height="26" rx="5" fill="#8C4FFF"/>
-<g transform="translate(59.00,495.00) scale(0.6667)"><path d="M4.5 5.5h5.2A2.3 2.3 0 0 1 12 7.8v11.5A2 2 0 0 0 10 17.5H4.5z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5h-5.2A2.3 2.3 0 0 0 12 7.8v11.5a2 2 0 0 1 2-1.8h5.5z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="88" y="508" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#8C4FFF">Voter Guidance &amp; Civic Engagement Tools</text>
-<text x="381" y="507.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="500" fill="#64748B">Checklists, schedules, ECI guidelines, gamified quiz &amp; user profile</text>
-<rect x="70.0" y="521.0" width="294.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="80.0" y="528.5" width="38" height="38" rx="6" fill="#ED7100"/>
-<g transform="translate(88.50,537.00) scale(0.8750)"><rect x="5" y="4" width="14" height="16" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 9.2l1.6 1.6 3.1-3.2M8.5 14.2h7M8.5 17h4.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="126.0" y="541.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Voter Assistant</text>
-<text x="126.0" y="555.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/voter-assistant · VoterPage</text>
-<text x="126.0" y="569.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">GET /api/voter-info checklist</text>
-<rect x="322.8" y="529.0" width="33.2" height="14" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="339.4" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="284.4" y="529.0" width="33.2" height="14" rx="3.5" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/><text x="301.0" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#9A3412">REST</text>
-<rect x="380.0" y="521.0" width="294.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="390.0" y="528.5" width="38" height="38" rx="6" fill="#ED7100"/>
-<g transform="translate(398.50,537.00) scale(0.8750)"><circle cx="12" cy="12" r="8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5v4.8l3.2 2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="436.0" y="541.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Election Timeline</text>
-<text x="436.0" y="555.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/timeline · TimelinePage</text>
-<text x="436.0" y="569.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">GET /api/timeline phases</text>
-<rect x="632.8" y="529.0" width="33.2" height="14" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="649.4" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="594.4" y="529.0" width="33.2" height="14" rx="3.5" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/><text x="611.0" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#9A3412">REST</text>
-<rect x="690.0" y="521.0" width="294.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="700.0" y="528.5" width="38" height="38" rx="6" fill="#8C4FFF"/>
-<g transform="translate(708.50,537.00) scale(0.8750)"><path d="M4.5 5.5h5.2A2.3 2.3 0 0 1 12 7.8v11.5A2 2 0 0 0 10 17.5H4.5z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 5.5h-5.2A2.3 2.3 0 0 0 12 7.8v11.5a2 2 0 0 1 2-1.8h5.5z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="746.0" y="541.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Civic Guidelines</text>
-<text x="746.0" y="555.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/guidelines · GuidelinesPage</text>
-<text x="746.0" y="569.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">MCC accordion, cVIGIL, 1950</text>
-<rect x="932.2" y="529.0" width="43.8" height="14" rx="3.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.9"/><text x="954.1" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#334155">STATIC</text>
-<rect x="1000.0" y="521.0" width="294.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="1010.0" y="528.5" width="38" height="38" rx="6" fill="#8C4FFF"/>
-<g transform="translate(1018.50,537.00) scale(0.8750)"><path d="M7.5 4.8h9v4.5a4.5 4.5 0 0 1-9 0V4.8z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 6.8H5a2 2 0 0 0 2.5 3M16.5 6.8H19a2 2 0 0 1-2.5 3" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.8v3.7M8.5 19.5h7M9.8 17.5h4.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="1056.0" y="541.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">Civic Quiz</text>
-<text x="1056.0" y="555.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/quiz · QuizPage.tsx</text>
-<text x="1056.0" y="569.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">3 demo Qs; saves Civic Score</text>
-<rect x="1252.8" y="529.0" width="33.2" height="14" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1269.4" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="1214.4" y="529.0" width="33.2" height="14" rx="3.5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.9"/><text x="1231.0" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#9F1239">AUTH</text>
-<rect x="1310.0" y="521.0" width="294.0" height="53.0" rx="5" fill="#FFFFFF" stroke="#D5DCE4" stroke-width="1.1" filter="url(#cardShadow)"/>
-<rect x="1320.0" y="528.5" width="38" height="38" rx="6" fill="#DD344C"/>
-<g transform="translate(1328.50,537.00) scale(0.8750)"><rect x="3.5" y="4.8" width="17" height="14.4" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.2" cy="10.8" r="2.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 16.5c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h3.5M14.5 13.5h3.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="1366.0" y="541.0" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.6" font-weight="700" fill="#1E293B">User Profile</text>
-<text x="1366.0" y="555.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.1" fill="#475569">/profile · ProfilePage.tsx</text>
-<text x="1366.0" y="569.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.2" fill="#64748B">OAuth stats + AI insight</text>
-<rect x="1564.0" y="529.0" width="32.0" height="14" rx="3.5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/><text x="1580.0" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#115E59">AI</text>
-<rect x="1526.8" y="529.0" width="33.2" height="14" rx="3.5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.9"/><text x="1543.4" y="538.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#9F1239">AUTH</text>
-<rect x="54" y="592" width="1572" height="68" rx="5" fill="#EBF4FA" stroke="#93C5E5" stroke-width="1.2"/><text x="70" y="611" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="700" fill="#0073BB">SHARED UI &amp; LIBRARIES</text>
-<rect x="216.0" y="599.0" width="101.0" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="266.5" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">React Router v7</text>
-<rect x="325.1" y="599.0" width="101.0" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="375.6" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">Tailwind CSS v4</text>
-<rect x="434.1" y="599.0" width="135.1" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="501.6" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">shadcn/ui (base-nova)</text>
-<rect x="577.2" y="599.0" width="95.4" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="624.9" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">@base-ui/react</text>
-<rect x="680.6" y="599.0" width="72.7" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="716.9" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">Motion v12</text>
-<rect x="761.3" y="599.0" width="78.4" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="800.4" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">Recharts v3</text>
-<rect x="847.6" y="599.0" width="84.0" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="889.6" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">Lucide React</text>
-<rect x="939.7" y="599.0" width="95.4" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="987.4" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">react-markdown</text>
-<rect x="1043.0" y="599.0" width="50.0" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="1068.0" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">Sonner</text>
-<rect x="1101.1" y="599.0" width="140.7" height="18" rx="3.5" fill="#FFFFFF" stroke="#B8D4E8" stroke-width="0.9"/><text x="1171.4" y="611.0" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#1E293B">date-fns · next-themes</text>
-<text x="70" y="644" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="700" fill="#0073BB">CLIENT SERVICES &amp; LIB</text>
-<rect x="216.0" y="631.0" width="120.3" height="19" rx="3.5" fill="#FFF7ED" stroke="#FDBA74" stroke-width="0.9"/><text x="276.2" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#9A3412">src/services/api.ts</text>
-<rect x="344.3" y="631.0" width="125.9" height="19" rx="3.5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.9"/><text x="407.3" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#115E59">src/lib/aiService.ts</text>
-<rect x="478.2" y="631.0" width="186.9" height="19" rx="3.5" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="0.9"/><text x="571.6" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#115E59">src/services/fairnessService.ts</text>
-<rect x="673.1" y="631.0" width="103.7" height="19" rx="3.5" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="0.9"/><text x="724.9" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#9F1239">src/lib/auth.tsx</text>
-<rect x="784.8" y="631.0" width="120.3" height="19" rx="3.5" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="0.9"/><text x="845.0" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#3730A3">src/lib/firebase.ts</text>
-<rect x="913.1" y="631.0" width="120.3" height="19" rx="3.5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="0.9"/><text x="973.3" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#1E40AF">src/lib/seedData.ts</text>
-<rect x="1041.5" y="631.0" width="137.0" height="19" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/><text x="1109.9" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#334155">src/constants_india.ts</text>
-<rect x="1186.4" y="631.0" width="114.8" height="19" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/><text x="1243.8" y="643.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#334155">src/types/index.ts</text>
-<line x1="126" y1="730" x2="126" y2="674" stroke="#545B64" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arr-slate)"/>
-<rect x="64" y="692" width="124" height="19" rx="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/><text x="126" y="704.8" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.6" font-weight="700" fill="#545B64">HTML / JS (Vite / dist)</text>
-<line x1="358" y1="672" x2="358" y2="728" stroke="#ED7100" stroke-width="2" marker-end="url(#arr-orange)"/>
-<rect x="276" y="691" width="164" height="20" rx="10" fill="#FFFFFF" stroke="#ED7100" stroke-width="1.1"/><text x="366" y="704.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#ED7100">fetch("/api/*") REST JSON</text>
-<circle cx="286.0" cy="701.0" r="9.5" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.6"/><text x="286.0" y="704.4" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">2</text>
-<line x1="816" y1="672" x2="816" y2="728" stroke="#01A88D" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-teal)"/>
-<rect x="708" y="691" width="216" height="20" rx="10" fill="#FFFFFF" stroke="#01A88D" stroke-width="1.1"/><text x="824" y="704.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#01A88D">@google/genai SDK (Client-Side)</text>
-<circle cx="718.0" cy="701.0" r="9.5" fill="#01A88D" stroke="#FFFFFF" stroke-width="1.6"/><text x="718.0" y="704.4" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">3</text>
-<line x1="1214" y1="672" x2="1214" y2="728" stroke="#DD344C" stroke-width="2" marker-end="url(#arr-red)"/>
-<rect x="1136" y="691" width="156" height="20" rx="10" fill="#FFFFFF" stroke="#DD344C" stroke-width="1.1"/><text x="1222" y="704.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#DD344C">Google OAuth Popup</text>
-<circle cx="1146.0" cy="701.0" r="9.5" fill="#DD344C" stroke="#FFFFFF" stroke-width="1.6"/><text x="1146.0" y="704.4" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">4</text>
-<line x1="1478" y1="674" x2="1478" y2="728" stroke="#3B48CC" stroke-width="2" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
-<rect x="1390" y="691" width="176" height="20" rx="10" fill="#FFFFFF" stroke="#3B48CC" stroke-width="1.1"/><text x="1486" y="704.5" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-weight="700" fill="#3B48CC">R/W &amp; onSnapshot Live</text>
-<circle cx="1400.0" cy="701.0" r="9.5" fill="#3B48CC" stroke="#FFFFFF" stroke-width="1.6"/><text x="1400.0" y="704.4" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">5</text>
-<rect x="36" y="730" width="514" height="286" rx="6" fill="#FFFBF5" stroke="#ED7100" stroke-width="1.8" />
-<rect x="36" y="730" width="26" height="26" rx="5" fill="#ED7100"/>
-<g transform="translate(41.00,735.00) scale(0.6667)"><rect x="4" y="4.2" width="16" height="6.2" rx="1.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><rect x="4" y="13.6" width="16" height="6.2" rx="1.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.4" cy="7.3" r=".9" fill="#FFFFFF" stroke="none"/><circle cx="7.4" cy="16.7" r=".9" fill="#FFFFFF" stroke="none"/><path d="M11 7.3h5.5M11 16.7h5.5" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="70" y="748" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#ED7100">Application Server Layer</text>
-<rect x="389.8" y="736" width="150.2" height="17" rx="3.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="464.9" y="747.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#545B64">server.ts  ·  Port 3000</text>
-<text x="54" y="772" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.2" font-weight="700" fill="#1E293B">Node.js + Express 4 REST Endpoints</text>
-<rect x="52" y="782" width="482" height="30" rx="4" fill="#FFFFFF" stroke="#F1D5B8" stroke-width="1"/><rect x="59" y="788" width="38" height="18" rx="3" fill="#E0F2FE"/><text x="78" y="800.2" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" font-weight="700" fill="#0369A1">GET</text><text x="105" y="800.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" font-weight="700" fill="#1E293B">/api/health</text><text x="275" y="800.2" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" fill="#64748B">Server health JSON status</text><rect x="494.3" y="789.5" width="32.7" height="15" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="510.7" y="799.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<rect x="52" y="817" width="482" height="30" rx="4" fill="#FFFFFF" stroke="#F1D5B8" stroke-width="1"/><rect x="59" y="823" width="38" height="18" rx="3" fill="#FEF3C7"/><text x="78" y="835.2" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" font-weight="700" fill="#B45309">POST</text><text x="105" y="835.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" font-weight="700" fill="#1E293B">/api/simulate</text><text x="275" y="835.2" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" fill="#64748B">Weighted random vote simulation</text><rect x="494.3" y="824.5" width="32.7" height="15" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="510.7" y="834.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="52" y="852" width="482" height="30" rx="4" fill="#FFFFFF" stroke="#F1D5B8" stroke-width="1"/><rect x="59" y="858" width="38" height="18" rx="3" fill="#E0F2FE"/><text x="78" y="870.2" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" font-weight="700" fill="#0369A1">GET</text><text x="105" y="870.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" font-weight="700" fill="#1E293B">/api/voter-info</text><text x="275" y="870.2" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" fill="#64748B">Static voting steps &amp; documents</text><rect x="484.0" y="859.5" width="43.0" height="15" rx="3.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.9"/><text x="505.5" y="869.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#334155">STATIC</text>
-<rect x="52" y="887" width="482" height="30" rx="4" fill="#FFFFFF" stroke="#F1D5B8" stroke-width="1"/><rect x="59" y="893" width="38" height="18" rx="3" fill="#E0F2FE"/><text x="78" y="905.2" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" font-weight="700" fill="#0369A1">GET</text><text x="105" y="905.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" font-weight="700" fill="#1E293B">/api/timeline</text><text x="275" y="905.2" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" fill="#64748B">Static 5-phase election schedule</text><rect x="484.0" y="894.5" width="43.0" height="15" rx="3.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.9"/><text x="505.5" y="904.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#334155">STATIC</text>
-<rect x="52" y="922" width="482" height="30" rx="4" fill="#FFFFFF" stroke="#F1D5B8" stroke-width="1"/><rect x="59" y="928" width="38" height="18" rx="3" fill="#FEF3C7"/><text x="78" y="940.2" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" font-weight="700" fill="#B45309">POST</text><text x="105" y="940.5" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" font-weight="700" fill="#1E293B">/api/intelligence/refresh</text><text x="275" y="940.2" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" fill="#64748B">Simulated news item (not called UI)</text><rect x="484.0" y="929.5" width="43.0" height="15" rx="3.5" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.9"/><text x="505.5" y="939.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#92400E">UNUSED</text>
-<rect x="52" y="962" width="482" height="38" rx="5" fill="#FFEDD5" stroke="#FDBA74" stroke-width="1"/><text x="66" y="978" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.6" font-weight="700" fill="#9A3412">SPA Hosting Middleware</text><text x="66" y="992" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.6" fill="#7C2D12">DEV: Vite middlewareMode (HMR)   ·   PROD: express.static("dist") + "*" → index.html</text>
-<rect x="572" y="730" width="488" height="286" rx="6" fill="#F4FCFA" stroke="#01A88D" stroke-width="1.8" />
-<rect x="572" y="730" width="26" height="26" rx="5" fill="#01A88D"/>
-<g transform="translate(577.00,735.00) scale(0.6667)"><rect x="6.8" y="6.8" width="10.4" height="10.4" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3v3.8M12 17.2V21M3 12h3.8M17.2 12H21M7.8 3.6v3.2M16.2 3.6v3.2M7.8 17.2v3.2M16.2 17.2v3.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#FFFFFF" stroke="none"/></g>
-<text x="606" y="748" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#01A88D">AI &amp; Intelligence Layer</text>
-<rect x="917.0" y="736" width="133.0" height="17" rx="3.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="983.5" y="747.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#545B64">@google/genai  v1.51</text>
-<rect x="588" y="766" width="456" height="44" rx="5" fill="#FFFFFF" stroke="#99E2D4" stroke-width="1.2"/><rect x="598" y="773" width="30" height="30" rx="5" fill="#01A88D"/><g transform="translate(604.00,779.00) scale(0.7500)"><rect x="6.8" y="6.8" width="10.4" height="10.4" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3v3.8M12 17.2V21M3 12h3.8M17.2 12H21M7.8 3.6v3.2M16.2 3.6v3.2M7.8 17.2v3.2M16.2 17.2v3.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2" fill="#FFFFFF" stroke="none"/></g><text x="637" y="785" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1E293B">Google Gemini API</text><text x="637" y="800" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.2" fill="#0F766E">Model: gemini-3-flash-preview</text><rect x="1002.0" y="780.0" width="32.0" height="16" rx="3.5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/><text x="1018.0" y="790.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.0" font-weight="700" letter-spacing="0.4" fill="#115E59">AI</text>
-<rect x="588" y="822" width="222" height="54" rx="5" fill="#FFFFFF" stroke="#B7E4DB" stroke-width="1"/><text x="599" y="839" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">Civic Assistant</text><text x="599" y="853" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#0F766E">aiService.ts</text><text x="599" y="866" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.3" fill="#64748B">EN / HI / KN · Stateless history</text>
-<rect x="822" y="822" width="222" height="54" rx="5" fill="#FFFFFF" stroke="#B7E4DB" stroke-width="1"/><text x="833" y="839" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">Fake News Detector</text><text x="833" y="853" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#0F766E">aiService.ts</text><text x="833" y="866" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.3" fill="#64748B">JSON schema · label, confidence, points</text>
-<rect x="588" y="886" width="222" height="54" rx="5" fill="#FFFFFF" stroke="#B7E4DB" stroke-width="1"/><text x="599" y="903" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">Fairness / MCC Check</text><text x="599" y="917" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#0F766E">fairnessService.ts</text><text x="599" y="930" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.3" fill="#64748B">JSON · Fair / Warning / Violation</text>
-<rect x="822" y="886" width="222" height="54" rx="5" fill="#FFFFFF" stroke="#B7E4DB" stroke-width="1"/><text x="833" y="903" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10.6" font-weight="700" fill="#1E293B">Profile AI Insights</text><text x="833" y="917" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.4" fill="#0F766E">ProfilePage.tsx</text><text x="833" y="930" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.3" fill="#64748B">Direct call · 2-sentence insight</text>
-<rect x="588" y="958" width="456" height="42" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1"/><text x="602" y="975" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="700" fill="#92400E">⚠  Client-Side Key Exposure Note</text><text x="602" y="990" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.6" fill="#78350F">vite.config.ts injects GEMINI_API_KEY into the browser bundle via define.</text>
-<rect x="1082" y="730" width="562" height="286" rx="6" fill="#F5F6FC" stroke="#3B48CC" stroke-width="1.8" />
-<rect x="1082" y="730" width="26" height="26" rx="5" fill="#3B48CC"/>
-<g transform="translate(1087.00,735.00) scale(0.6667)"><path d="M7.5 18.2h9.5a3.8 3.8 0 0 0 .6-7.5A5.5 5.5 0 0 0 6.8 9.2a4.3 4.3 0 0 0 .7 9z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="1116" y="748" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#3B48CC">Managed Backend — Firebase v12</text>
-<rect x="1466.5" y="736" width="167.5" height="17" rx="3.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1550.2" y="747.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#545B64">gen-lang-client-0367974076</text>
-<rect x="1098" y="766" width="258" height="58" rx="5" fill="#FFFFFF" stroke="#F3A6B2" stroke-width="1.2"/><rect x="1108" y="776" width="38" height="38" rx="6" fill="#DD344C"/><g transform="translate(1117.50,785.50) scale(0.7917)"><rect x="5.2" y="10.8" width="13.6" height="9.2" rx="2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.2 10.8V8a3.8 3.8 0 0 1 7.6 0v2.8" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="15.3" r="1.2" fill="#FFFFFF" stroke="none"/></g><text x="1154" y="784" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">Firebase Auth</text><text x="1154" y="798" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" fill="#64748B">Google OAuth (signInWithPopup)</text><text x="1154" y="812" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.3" fill="#9F1239">onAuthStateChanged</text>
-<rect x="1370" y="766" width="258" height="58" rx="5" fill="#FFFFFF" stroke="#F3A6B2" stroke-width="1.2"/><rect x="1380" y="776" width="38" height="38" rx="6" fill="#B91C1C"/><g transform="translate(1389.50,785.50) scale(0.7917)"><path d="M12 3l7.4 3v5.3c0 4.5-3.1 8.5-7.4 9.7-4.3-1.2-7.4-5.2-7.4-9.7V6L12 3z" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.8 12.1l2.2 2.2 4.3-4.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1426" y="784" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.2" font-weight="700" fill="#1E293B">Firestore Rules</text><text x="1426" y="798" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#64748B">firestore.rules · default-deny</text><text x="1426" y="812" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.6" fill="#991B1B">isSignedIn / isOwner / validators</text>
-<line x1="1356" y1="795" x2="1369" y2="795" stroke="#DD344C" stroke-width="1.4" marker-end="url(#arr-red)"/>
-<line x1="1499" y1="824" x2="1499" y2="836" stroke="#DD344C" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arr-red)"/>
-<rect x="1098" y="838" width="530" height="162" rx="5" fill="#FFFFFF" stroke="#A5B4FC" stroke-width="1.3"/><rect x="1108" y="848" width="34" height="34" rx="6" fill="#3B48CC"/><g transform="translate(1116.00,856.00) scale(0.7500)"><ellipse cx="12" cy="6.2" rx="7.2" ry="2.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 6.2v11.6c0 1.4 3.2 2.6 7.2 2.6s7.2-1.2 7.2-2.6V6.2" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 12c0 1.4 3.2 2.6 7.2 2.6s7.2-1.2 7.2-2.6" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="1150" y="862" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="11.4" font-weight="700" fill="#1E293B">Cloud Firestore</text><text x="1150" y="876" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.5" fill="#64748B">Named DB: ai-studio-e9824765-... (firebase-applet-config.json)</text><rect x="1584.8" y="854.0" width="33.2" height="15" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="1601.4" y="864.4" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.8" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<text x="1110" y="901" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#166534" letter-spacing="0.4">ACTIVE COLLECTIONS (USED BY UI)</text>
-<rect x="1110.0" y="909.0" width="44.8" height="20" rx="3.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/><circle cx="1118.0" cy="919.0" r="2.6" fill="#16A34A"/><text x="1124.5" y="922.0" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.0" font-weight="600" fill="#1E1B4B">users</text>
-<rect x="1160.2" y="909.0" width="69.5" height="20" rx="3.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/><circle cx="1168.2" cy="919.0" r="2.6" fill="#16A34A"/><text x="1174.8" y="922.0" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.0" font-weight="600" fill="#1E1B4B">score_logs</text>
-<rect x="1235.2" y="909.0" width="74.5" height="20" rx="3.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/><circle cx="1243.2" cy="919.0" r="2.6" fill="#16A34A"/><text x="1249.8" y="922.0" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.0" font-weight="600" fill="#1E1B4B">simulations</text>
-<rect x="1315.2" y="909.0" width="109.1" height="20" rx="3.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/><circle cx="1323.2" cy="919.0" r="2.6" fill="#16A34A"/><text x="1329.7" y="922.0" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.0" font-weight="600" fill="#1E1B4B">news_verifications</text>
-<rect x="1429.8" y="909.0" width="64.6" height="20" rx="3.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/><circle cx="1437.8" cy="919.0" r="2.6" fill="#16A34A"/><text x="1444.3" y="922.0" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.0" font-weight="600" fill="#1E1B4B">live_news</text>
-<rect x="1499.8" y="909.0" width="99.2" height="20" rx="3.5" fill="#EEF2FF" stroke="#818CF8" stroke-width="0.9"/><circle cx="1507.8" cy="919.0" r="2.6" fill="#16A34A"/><text x="1514.3" y="922.0" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.0" font-weight="600" fill="#1E1B4B">fairness_reports</text>
-<text x="1110" y="947" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.8" font-weight="700" fill="#545B64" letter-spacing="0.4">BLUEPRINT / RULES ONLY (NOT YET QUERIED IN UI)</text>
-<rect x="1110.0" y="955.0" width="65.2" height="19" rx="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/><text x="1142.6" y="967.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" fill="#475569">elections</text>
-<rect x="1182.2" y="955.0" width="149.2" height="19" rx="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/><text x="1256.9" y="967.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" fill="#475569">elections/{id}/candidates</text>
-<rect x="1338.5" y="955.0" width="54.8" height="19" rx="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/><text x="1365.9" y="967.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" fill="#475569">quizzes</text>
-<rect x="1400.2" y="955.0" width="91.5" height="19" rx="3.5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9" stroke-dasharray="3,2"/><text x="1446.0" y="967.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="8.2" fill="#475569">eci_guidelines</text>
-<text x="1110" y="990" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.1" fill="#64748B">Note: users collection allows list by signed-in users (Dashboard Avg Civic Score).</text>
-<rect x="36" y="1034" width="1608" height="74" rx="6" fill="#F1F5F9" stroke="#545B64" stroke-width="1.8" />
-<rect x="36" y="1034" width="26" height="26" rx="5" fill="#545B64"/>
-<g transform="translate(41.00,1039.00) scale(0.6667)"><circle cx="12" cy="12" r="3.4" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.7 1.7M16.3 16.3L18 18M18 6l-1.7 1.7M7.7 16.3L6 18" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g>
-<text x="70" y="1052" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#545B64">Build, Configuration &amp; Developer Tooling</text>
-<rect x="1334.2" y="1040" width="299.8" height="17" rx="3.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.9"/><text x="1484.1" y="1051.7" text-anchor="middle" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9" font-weight="600" fill="#545B64">package.json  ·  tsconfig.json  ·  vite.config.ts</text>
-<rect x="52" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="62" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">Vite 6</text><text x="62" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">Build + HMR Middleware</text>
-<rect x="250" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="260" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">TypeScript 5.8</text><text x="260" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">Strict types · noEmit lint</text>
-<rect x="448" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="458" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">tsx</text><text x="458" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">Runs server.ts in dev</text>
-<rect x="646" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="656" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">Tailwind CSS v4</text><text x="656" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">@tailwindcss/vite plugin</text>
-<rect x="844" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="854" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">npm Scripts</text><text x="854" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">dev · build · lint · preview · start</text>
-<rect x="1042" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="1052" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">.env.example</text><text x="1052" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">GEMINI_API_KEY · APP_URL</text>
-<rect x="1240" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="1250" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">firebase-applet-config</text><text x="1250" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">Client Firebase project config</text>
-<rect x="1438" y="1065" width="187" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/><text x="1448" y="1079" font-family="'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.0" font-weight="700" fill="#1E293B">components.json</text><text x="1448" y="1092" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="8.5" fill="#64748B">shadcn base-nova aliases</text>
-<rect x="36" y="1122" width="1608" height="62" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/><text x="54" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#232F3E" letter-spacing="0.4">FLOWS</text>
-<circle cx="117.0" cy="1137.5" r="9.5" fill="#232F3E" stroke="#FFFFFF" stroke-width="1.6"/><text x="117.0" y="1140.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">1</text>
-<line x1="132" y1="1137.5" x2="164" y2="1137.5" stroke="#232F3E" stroke-width="2"/>
-<text x="172" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#1E293B">HTTPS / SPA Routing</text>
-<circle cx="322.0" cy="1137.5" r="9.5" fill="#ED7100" stroke="#FFFFFF" stroke-width="1.6"/><text x="322.0" y="1140.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">2</text>
-<line x1="337" y1="1137.5" x2="369" y2="1137.5" stroke="#ED7100" stroke-width="2"/>
-<text x="377" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#1E293B">REST JSON (/api/*)</text>
-<circle cx="527.0" cy="1137.5" r="9.5" fill="#01A88D" stroke="#FFFFFF" stroke-width="1.6"/><text x="527.0" y="1140.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">3</text>
-<line x1="542" y1="1137.5" x2="574" y2="1137.5" stroke="#01A88D" stroke-width="2" stroke-dasharray="4,3"/>
-<text x="582" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#1E293B">Client AI SDK (Gemini)</text>
-<circle cx="732.0" cy="1137.5" r="9.5" fill="#DD344C" stroke="#FFFFFF" stroke-width="1.6"/><text x="732.0" y="1140.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">4</text>
-<line x1="747" y1="1137.5" x2="779" y2="1137.5" stroke="#DD344C" stroke-width="2"/>
-<text x="787" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#1E293B">Google OAuth Flow</text>
-<circle cx="937.0" cy="1137.5" r="9.5" fill="#3B48CC" stroke="#FFFFFF" stroke-width="1.6"/><text x="937.0" y="1140.9" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.8" font-weight="800" fill="#FFFFFF">5</text>
-<line x1="952" y1="1137.5" x2="984" y2="1137.5" stroke="#3B48CC" stroke-width="2" marker-start="url(#arr-blue)" marker-end="url(#arr-blue)"/>
-<text x="992" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.5" font-weight="600" fill="#1E293B">Firestore R/W &amp; Live</text>
-<text x="1112" y="1141" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#232F3E" letter-spacing="0.4">BADGES</text>
-<rect x="1169.3" y="1130.5" width="32.7" height="14.5" rx="3.5" fill="#DCFCE7" stroke="#86EFAC" stroke-width="0.9"/><text x="1185.7" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#166534">LIVE</text>
-<rect x="1208.0" y="1130.5" width="32.0" height="14.5" rx="3.5" fill="#CCFBF1" stroke="#5EEAD4" stroke-width="0.9"/><text x="1224.0" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#115E59">AI</text>
-<rect x="1247.3" y="1130.5" width="32.7" height="14.5" rx="3.5" fill="#FFEDD5" stroke="#FDBA74" stroke-width="0.9"/><text x="1263.7" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#9A3412">REST</text>
-<rect x="1287.3" y="1130.5" width="32.7" height="14.5" rx="3.5" fill="#FFE4E6" stroke="#FDA4AF" stroke-width="0.9"/><text x="1303.7" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#9F1239">AUTH</text>
-<rect x="1327.3" y="1130.5" width="32.7" height="14.5" rx="3.5" fill="#DBEAFE" stroke="#93C5FD" stroke-width="0.9"/><text x="1343.7" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#1E40AF">SEED</text>
-<rect x="1367.3" y="1130.5" width="32.7" height="14.5" rx="3.5" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.9"/><text x="1383.7" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#475569">DEMO</text>
-<rect x="1408.0" y="1130.5" width="43.0" height="14.5" rx="3.5" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.9"/><text x="1429.5" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#334155">STATIC</text>
-<rect x="1459.0" y="1130.5" width="43.0" height="14.5" rx="3.5" fill="#FEF3C7" stroke="#FCD34D" stroke-width="0.9"/><text x="1480.5" y="1140.7" text-anchor="middle" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="7.6" font-weight="700" letter-spacing="0.4" fill="#92400E">UNUSED</text>
-<text x="54" y="1167" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="10" font-weight="800" fill="#232F3E" letter-spacing="0.4">LAYERS</text>
-<rect x="110" y="1158.5" width="11" height="11" rx="2.5" fill="#232F3E"/><text x="126" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">User Layer</text>
-<rect x="196.5" y="1158.5" width="11" height="11" rx="2.5" fill="#0073BB"/><text x="212.5" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">Presentation (React SPA)</text>
-<rect x="359.3" y="1158.5" width="11" height="11" rx="2.5" fill="#ED7100"/><text x="375.3" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">Compute (Express)</text>
-<rect x="483.95000000000005" y="1158.5" width="11" height="11" rx="2.5" fill="#01A88D"/><text x="499.95000000000005" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">AI / ML (Gemini)</text>
-<rect x="603.1500000000001" y="1158.5" width="11" height="11" rx="2.5" fill="#DD344C"/><text x="619.1500000000001" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">Auth &amp; Rules</text>
-<rect x="700.5500000000001" y="1158.5" width="11" height="11" rx="2.5" fill="#3B48CC"/><text x="716.5500000000001" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">Database (Firestore)</text>
-<rect x="841.5500000000001" y="1158.5" width="11" height="11" rx="2.5" fill="#8C4FFF"/><text x="857.5500000000001" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">Engagement Tools</text>
-<rect x="960.7500000000001" y="1158.5" width="11" height="11" rx="2.5" fill="#545B64"/><text x="976.7500000000001" y="1167.5" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.4" font-weight="500" fill="#1E293B">Build / Tooling</text>
-<text x="1626" y="1167.5" text-anchor="end" font-family="'Helvetica Neue', Arial, 'Segoe UI', sans-serif" font-size="9.0" font-style="italic" fill="#64748B">AWS-styled visual architecture; actual runtime uses Node/Express, Google Gemini &amp; Firebase.</text>
+  <text x="119" y="470" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">DemocraAI Web UI</text>
+<text x="119" y="486" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">React 19 · TypeScript</text>
+<text x="119" y="502" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Vite 6 · 13 Routes</text>
+
+  <!-- Citizens & Voters -->
+  <g transform="translate(95,598)">
+  <circle cx="24" cy="14" r="9.5" fill="#FFFFFF" stroke="#232F3E" stroke-width="2.2"/>
+  <path d="M5 47 C5 33 43 33 43 47 Z" fill="#FFFFFF" stroke="#232F3E" stroke-width="2.2" stroke-linejoin="round"/>
+</g>
+  <text x="119" y="670" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Citizens &amp; Voters</text>
+<text x="119" y="686" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Analysts &amp; Admins</text>
+
+  <!-- User -> Web UI arrow -->
+  <path d="M119 590 V518" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- ======================== MAIN: AWS CLOUD ======================== -->
+  <rect x="272" y="34" width="1100" height="732" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.7"/>
+  <!-- AWS Cloud top-left badge -->
+  <rect x="272" y="34" width="44" height="40" fill="#232F3E"/>
+  <text x="294" y="54" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF" letter-spacing="0.2">aws</text>
+  <path d="M282 61 Q294 68 306 61" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M304 60 L307 61 L305 64" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="332" y="60" font-family="Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="500" fill="#232F3E">AWS Cloud</text>
+
+  <!-- ======================== AWS ACCOUNT ======================== -->
+  <rect x="298" y="96" width="714" height="646" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5"/>
+  <!-- AWS Account cloud badge -->
+  <rect x="298" y="96" width="38" height="34" fill="#232F3E"/>
+  <path d="M308 120 C303 120 303 112 309 111 C310 105 319 103 323 108 C329 108 330 115 326 119 C325 120 323 120 321 120 Z" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/>
+  <text x="350" y="119" font-family="Helvetica Neue, Arial, sans-serif" font-size="14.5" font-weight="500" fill="#232F3E">AWS Account — DemocraAI India</text>
+
+  <!-- Authentication dashed box -->
+  <rect x="332" y="148" width="248" height="136" fill="#FFFFFF" stroke="#545B64" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="456" y="169" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="500" fill="#232F3E">Authentication</text>
+
+  <!-- Amazon Cognito -->
+  <g transform="translate(364,184)">
+  <rect width="64" height="64" fill="#DD344C"/>
+
+  <rect x="13" y="16" width="38" height="32" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <circle cx="24" cy="27" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M17.5 39 C17.5 34.5 30.5 34.5 30.5 39" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="25" x2="45" y2="25" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="31" x2="45" y2="31" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <line x1="34" y1="37" x2="41" y2="37" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="46" cy="44" r="7.5" fill="#DD344C" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M42.5 44 L45 46.5 L49.5 41.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="396" y="265" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Amazon Cognito</text>
+
+  <!-- Google OAuth / OIDC -->
+  <g transform="translate(484,184)">
+  <rect width="64" height="64" fill="#D45B07"/>
+
+  <path d="M27 16 V48" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <path d="M27 18 L14 25 V37 L27 44" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M31 24 C42 24 49 28 49 33 C49 38 42 42 32 42" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+  <polyline points="42,21 48,25 43,29" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="516" y="265" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Google OAuth</text>
+
+  <!-- Amazon DynamoDB (Top right inside AWS Account) -->
+  <g transform="translate(772,156)">
+  <rect width="64" height="64" fill="#C925D1"/>
+
+  <ellipse cx="30" cy="18" rx="14" ry="5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M16 18 V44 C16 47.5 44 47.5 44 44 V18" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M16 27 C16 30.5 44 30.5 44 27" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+  <path d="M16 36 C16 39.5 44 39.5 44 36" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
+  <polygon points="45,16 37,33 44,33 40,49 52,29 45,29" fill="#FFFFFF"/>
+
+</g>
+  <text x="804" y="238" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Amazon DynamoDB</text>
+<text x="804" y="254" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">6 Active Collections</text>
+
+  <!-- Amazon API Gateway (Center-left) -->
+  <g transform="translate(424,392)">
+  <rect width="64" height="64" fill="#E7157B"/>
+
+  <polyline points="19,20 12,32 19,44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="45,20 52,32 45,44" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="25" y="18" width="14" height="28" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <line x1="25" y1="27" x2="39" y2="27" stroke="#FFFFFF" stroke-width="1.8"/>
+  <line x1="25" y1="37" x2="39" y2="37" stroke="#FFFFFF" stroke-width="1.8"/>
+
+</g>
+  <text x="456" y="474" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Amazon API Gateway</text>
+<text x="456" y="490" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">REST API (/api/*)</text>
+
+  <!-- Highlighted Frame: AI & Civic Engine Pipeline -->
+  <rect x="684" y="280" width="240" height="298" fill="#FFFFFF" stroke="#E7157B" stroke-width="2"/>
+  <rect x="684" y="280" width="32" height="30" fill="#E7157B"/>
+  <rect x="691" y="287" width="6" height="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="703" y="287" width="6" height="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="697" y="299" width="6" height="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+  <path d="M697 290 H703 M700 290 V299" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+  <text x="726" y="300" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="600" fill="#232F3E">AI &amp; Civic Pipeline</text>
+
+  <!-- AWS Lambda -->
+  <g transform="translate(772,326)">
+  <rect width="64" height="64" fill="#ED7100"/>
+
+  <path d="M18 14 H28 L45 50 H35 L29 36 L20 50 H12 L25 29 L22 22 H18 Z" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linejoin="round"/>
+  <line x1="36" y1="50" x2="50" y2="50" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M35 14 H50 L44 25" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+
+</g>
+  <text x="804" y="408" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">AWS Lambda</text>
+<text x="804" y="424" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="500" fill="#232F3E">Express / API Proxy</text>
+
+  <!-- Amazon Bedrock -->
+  <g transform="translate(772,472)">
+  <rect width="64" height="64" fill="#01A88D"/>
+
+  <polygon points="32,11 50,21 50,43 32,53 14,43 14,21" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M32 11 V53" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M14 21 L32 31 L50 21" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <path d="M14 43 L32 33 L50 43" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="4.5" fill="#01A88D" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="22" cy="25" r="2.2" fill="#FFFFFF"/>
+  <circle cx="42" cy="25" r="2.2" fill="#FFFFFF"/>
+  <circle cx="22" cy="39" r="2.2" fill="#FFFFFF"/>
+  <circle cx="42" cy="39" r="2.2" fill="#FFFFFF"/>
+
+</g>
+  <text x="804" y="554" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Amazon Bedrock</text>
+<text x="804" y="570" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Q&amp;A · Fact-Check · MCC</text>
+
+  <!-- Bottom Row: CloudFront, S3, CloudWatch, EventBridge -->
+  <!-- Amazon CloudFront -->
+  <g transform="translate(364,618)">
+  <rect width="64" height="64" fill="#8C4FFF"/>
+
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <ellipse cx="32" cy="32" rx="10" ry="20" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <ellipse cx="32" cy="32" rx="20" ry="9" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+  <circle cx="22" cy="21" r="2.8" fill="#FFFFFF"/>
+  <circle cx="43" cy="25" r="2.8" fill="#FFFFFF"/>
+  <circle cx="28" cy="43" r="2.8" fill="#FFFFFF"/>
+
+</g>
+  <text x="396" y="700" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Amazon CloudFront</text>
+<text x="396" y="716" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Global Edge CDN</text>
+
+  <!-- Amazon S3 -->
+  <g transform="translate(524,618)">
+  <rect width="64" height="64" fill="#3F8624"/>
+
+  <ellipse cx="32" cy="18" rx="16" ry="5.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M16 18 L19.5 47 C20 50.5 44 50.5 44.5 47 L48 18" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M16 20 C9.5 23 10.5 38 18 39" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="30" r="2.8" fill="#FFFFFF"/>
+  <path d="M32 33 C36 37 41 37 45 34" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+</g>
+  <text x="556" y="700" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Amazon S3</text>
+<text x="556" y="716" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Static SPA (dist/)</text>
+
+  <!-- Amazon EventBridge -->
+  <g transform="translate(714,618)">
+  <rect width="64" height="64" fill="#E7157B"/>
+
+  <polygon points="32,12 49,22 49,42 32,52 15,42 15,22" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linejoin="round"/>
+  <circle cx="32" cy="32" r="4.5" fill="#FFFFFF"/>
+  <circle cx="32" cy="19" r="2.3" fill="#FFFFFF"/>
+  <circle cx="43" cy="38" r="2.3" fill="#FFFFFF"/>
+  <circle cx="21" cy="38" r="2.3" fill="#FFFFFF"/>
+  <line x1="32" y1="21.5" x2="32" y2="27.5" stroke="#FFFFFF" stroke-width="1.9"/>
+  <line x1="41" y1="37" x2="35.5" y2="34" stroke="#FFFFFF" stroke-width="1.9"/>
+  <line x1="23" y1="37" x2="28.5" y2="34" stroke="#FFFFFF" stroke-width="1.9"/>
+
+</g>
+  <text x="746" y="700" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Amazon EventBridge</text>
+<text x="746" y="716" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Intel Refresh Cron</text>
+
+  <!-- Amazon CloudWatch -->
+  <g transform="translate(874,618)">
+  <rect width="64" height="64" fill="#E7157B"/>
+
+  <circle cx="37" cy="35" r="10.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+  <line x1="44.5" y1="42.5" x2="52" y2="50" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M14 38 C10 38 10 29 16 28 C17 20 28 17 34 22" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="14" y1="38" x2="25" y2="38" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <polyline points="31,37 35,33 38,36 43,30" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+</g>
+  <text x="906" y="700" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Amazon CloudWatch</text>
+<text x="906" y="716" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Logs &amp; Alarms</text>
+
+  <!-- ======================== RIGHT PANEL: APPLICATION MODULES ======================== -->
+  <rect x="1058" y="96" width="288" height="646" fill="#FFFFFF" stroke="#232F3E" stroke-width="1.5"/>
+  <!-- Stack badge -->
+  <rect x="1058" y="96" width="38" height="34" fill="#232F3E"/>
+  <polygon points="1077,104 1087,109 1077,114 1067,109" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>
+  <polyline points="1067,114 1077,119 1087,114" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="1067,119 1077,124 1087,119" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1108" y="119" font-family="Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#232F3E">Platform Modules</text>
+
+  <!-- 2x2 Orange Module Icons (matching sample & Olympus style) -->
+  <g transform="translate(1113,187)">
+  <rect x="2" y="2" width="38" height="46" fill="#FFFFFF" stroke="#ED7100" stroke-width="2.3"/>
+  <rect x="8" y="10" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="21.5" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="33" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <line x1="19" y1="13" x2="33" y2="13" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="24.5" x2="33" y2="24.5" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="36" x2="29" y2="36" stroke="#ED7100" stroke-width="2.1"/>
+</g>
+  <text x="1134" y="256" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">Civic Assistant</text>
+<text x="1134" y="272" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">EN · HI · KN Q&amp;A</text>
+
+  <g transform="translate(1251,187)">
+  <rect x="2" y="2" width="38" height="46" fill="#FFFFFF" stroke="#ED7100" stroke-width="2.3"/>
+  <rect x="8" y="10" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="21.5" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="33" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <line x1="19" y1="13" x2="33" y2="13" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="24.5" x2="33" y2="24.5" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="36" x2="29" y2="36" stroke="#ED7100" stroke-width="2.1"/>
+</g>
+  <text x="1272" y="256" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">Fake News Detector</text>
+<text x="1272" y="272" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">JSON Fact-Check</text>
+
+  <g transform="translate(1113,361)">
+  <rect x="2" y="2" width="38" height="46" fill="#FFFFFF" stroke="#ED7100" stroke-width="2.3"/>
+  <rect x="8" y="10" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="21.5" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="33" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <line x1="19" y1="13" x2="33" y2="13" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="24.5" x2="33" y2="24.5" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="36" x2="29" y2="36" stroke="#ED7100" stroke-width="2.1"/>
+</g>
+  <text x="1134" y="430" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">Fairness Monitor</text>
+<text x="1134" y="446" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">MCC &amp; Live Feed</text>
+
+  <g transform="translate(1251,361)">
+  <rect x="2" y="2" width="38" height="46" fill="#FFFFFF" stroke="#ED7100" stroke-width="2.3"/>
+  <rect x="8" y="10" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="21.5" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <rect x="8" y="33" width="6.5" height="6.5" fill="none" stroke="#ED7100" stroke-width="1.9"/>
+  <line x1="19" y1="13" x2="33" y2="13" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="24.5" x2="33" y2="24.5" stroke="#ED7100" stroke-width="2.1"/>
+  <line x1="19" y1="36" x2="29" y2="36" stroke="#ED7100" stroke-width="2.1"/>
+</g>
+  <text x="1272" y="430" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">Simulator &amp; Quiz</text>
+<text x="1272" y="446" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#232F3E">Lok Sabha · Score</text>
+
+  <!-- Divider + AWS IAM tile cleanly in right panel bottom -->
+  <line x1="1084" y1="490" x2="1320" y2="490" stroke="#D5DBDB" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="1202" y="514" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="600" fill="#545B64">Security &amp; Access Rules</text>
+
+  <g transform="translate(1170,546)">
+  <rect width="64" height="64" fill="#DD344C"/>
+
+  <path d="M32 12 L48 18 V32 C48 42.5 40.5 49 32 52 C23.5 49 16 42.5 16 32 V18 Z" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linejoin="round"/>
+  <rect x="25" y="30" width="14" height="11" rx="1.8" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <path d="M28 30 V26.5 C28 23.5 36 23.5 36 26.5 V30" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="32" cy="35.5" r="1.7" fill="#FFFFFF"/>
+
+</g>
+  <text x="1202" y="628" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">AWS IAM &amp; Data Rules</text>
+<text x="1202" y="644" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="500" fill="#232F3E">Auth Gate · Ownership Checks</text>
+
+  <!-- Active collections pill -->
+  <rect x="1076" y="662" width="252" height="54" rx="4" fill="#F2F3F3" stroke="#D5DBDB" stroke-width="1"/>
+  <text x="1202" y="679" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#232F3E">6 Active Collections (4 Blueprint)</text>
+  <text x="1202" y="694" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.6" fill="#545B64">users · score_logs · simulations</text>
+  <text x="1202" y="708" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="9.6" fill="#545B64">news_verifications · live_news · fairness_reports</text>
+
+  <!-- ======================== CONNECTORS & ARROWS ======================== -->
+
+  <!-- 1: DemocraAI Web UI -> Amazon CloudFront -->
+  <path d="M156 444 H254 V650 H360" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 2: Amazon CloudFront -> Amazon S3 -->
+  <path d="M428 650 H520" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 3: DemocraAI Web UI -> Authentication (Cognito OAuth) -->
+  <path d="M156 404 H254 V216 H328" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 4: DemocraAI Web UI -> Amazon API Gateway -->
+  <path d="M156 424 H420" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 5: Authentication -> Amazon API Gateway (JWT verify) -->
+  <path d="M456 284 V388" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- 6: Amazon API Gateway -> AWS Lambda -->
+  <path d="M488 424 H646 V358 H768" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 7: AWS Lambda -> Amazon Bedrock -->
+  <path d="M804 428 V468" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 8: AWS Lambda -> Amazon DynamoDB (routes cleanly around right edge of pipeline box) -->
+  <path d="M836 358 H966 V188 H840" fill="none" stroke="#232F3E" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- 9: Amazon EventBridge -> AI & Civic Pipeline -->
+  <path d="M746 614 V582" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- 10: AI & Civic Pipeline -> Amazon CloudWatch -->
+  <path d="M906 578 V614" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- IAM / Platform Modules link to AWS Account -->
+  <path d="M1058 578 H1016" fill="none" stroke="#545B64" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-muted)"/>
+
+  <!-- ======================== STEP BADGES (1..10) ======================== -->
+  <g>
+  <circle cx="328" cy="622" r="13" fill="#232F3E"/>
+  <text x="328" y="622.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+</g>
+  <g>
+  <circle cx="476" cy="622" r="13" fill="#232F3E"/>
+  <text x="476" y="622.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+</g>
+  <g>
+  <circle cx="231" cy="300" r="13" fill="#232F3E"/>
+  <text x="231" y="300.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+</g>
+  <g>
+  <circle cx="350" cy="396" r="13" fill="#232F3E"/>
+  <text x="350" y="396.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">4</text>
+</g>
+  <g>
+  <circle cx="428" cy="336" r="13" fill="#232F3E"/>
+  <text x="428" y="336.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+</g>
+  <g>
+  <circle cx="724" cy="334" r="13" fill="#232F3E"/>
+  <text x="724" y="334.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">6</text>
+</g>
+  <g>
+  <circle cx="832" cy="448" r="13" fill="#232F3E"/>
+  <text x="832" y="448.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">7</text>
+</g>
+  <g>
+  <circle cx="940" cy="276" r="13" fill="#232F3E"/>
+  <text x="940" y="276.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">8</text>
+</g>
+  <g>
+  <circle cx="718" cy="597" r="13" fill="#232F3E"/>
+  <text x="718" y="597.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">9</text>
+</g>
+  <g>
+  <circle cx="934" cy="597" r="13" fill="#232F3E"/>
+  <text x="934" y="597.5" text-anchor="middle" dominant-baseline="central" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">10</text>
+</g>
 </svg>
