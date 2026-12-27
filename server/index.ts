@@ -1,15 +1,10 @@
 import express from "express";
 import { createServer as createViteServer } from "vite";
 import path from "path";
-import { env } from "./config/env.ts";
-import apiRouter from "./routes/index.ts";
+import { app } from "./app";
+import { env } from "./config/env";
 
 async function startServer() {
-  const app = express();
-
-  app.use(express.json());
-  app.use("/api", apiRouter);
-
   if (!env.isProduction) {
     const vite = await createViteServer({
       server: { middlewareMode: true },
