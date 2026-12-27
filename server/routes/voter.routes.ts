@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getVoterGuidance } from "../services/voter.service";
+import { getVoterGuidance } from "../services/voter.service.js";
 
 const router = Router();
 

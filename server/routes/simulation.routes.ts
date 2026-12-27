@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { runElectionSimulation } from "../services/simulation.service";
+import { runElectionSimulation } from "../services/simulation.service.js";
 
 const router = Router();
 

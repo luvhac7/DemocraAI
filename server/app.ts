@@ -1,5 +1,5 @@
 import express from "express";
-import apiRouter from "./routes/index";
+import apiRouter from "./routes/index.js";
 
 export const app = express();
 
