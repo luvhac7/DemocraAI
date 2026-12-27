@@ -1,9 +1,9 @@
 import { Router } from "express";
-import healthRoutes from "./health.routes.ts";
-import simulationRoutes from "./simulation.routes.ts";
-import voterRoutes from "./voter.routes.ts";
-import timelineRoutes from "./timeline.routes.ts";
-import intelligenceRoutes from "./intelligence.routes.ts";
+import healthRoutes from "./health.routes";
+import simulationRoutes from "./simulation.routes";
+import voterRoutes from "./voter.routes";
+import timelineRoutes from "./timeline.routes";
+import intelligenceRoutes from "./intelligence.routes";
 
 const apiRouter = Router();
 

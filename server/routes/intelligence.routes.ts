@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { refreshIntelligenceFeed } from "../services/intelligence.service.ts";
+import { refreshIntelligenceFeed } from "../services/intelligence.service";
 
 const router = Router();
 

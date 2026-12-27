@@ -88,6 +88,8 @@ All 13 routes are configured in [`src/app/routes.tsx`](src/app/routes.tsx) insid
 
 ```text
 DemocraAI/
+├── api/
+│   └── index.ts                    # Vercel serverless entry point for /api/*
 ├── docs/
 │   ├── architecture.svg            # Vector AWS reference architecture diagram
 │   └── architecture.png            # High-resolution 2× PNG diagram
@@ -105,6 +107,7 @@ DemocraAI/
 │   │   ├── voter.service.ts
 │   │   ├── timeline.service.ts
 │   │   └── intelligence.service.ts
+│   ├── app.ts                      # Shared Express app factory (local + Vercel)
 │   └── index.ts                    # Express + Vite/static entry point
 ├── src/
 │   ├── app/
@@ -160,6 +163,7 @@ DemocraAI/
 ├── package.json
 ├── SYSTEM_DESIGN.md
 ├── tsconfig.json
+├── vercel.json                     # Vercel Vite build + /api & SPA rewrites
 └── vite.config.ts
 ```
 
@@ -194,4 +198,4 @@ npm run dev
 | `npm run preview` | `vite preview` | Previews the built `dist/` bundle |
 | `npm run lint` | `tsc --noEmit` | Runs TypeScript type checking |
 | `npm run clean` | `rm -rf dist` | Removes build output |
-| `npm start` | `node server/index.ts` | Production server entry point |
+| `npm start` | `tsx server/index.ts` | Production server entry point |

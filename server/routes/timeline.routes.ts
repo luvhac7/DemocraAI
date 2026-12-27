@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getElectionTimeline } from "../services/timeline.service.ts";
+import { getElectionTimeline } from "../services/timeline.service";
 
 const router = Router();
 
