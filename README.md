@@ -29,34 +29,34 @@ See [SYSTEM_DESIGN.md](SYSTEM_DESIGN.md) for component specifications, API detai
 
 | AWS Reference Service | Current Repository Runtime |
 | --- | --- |
-| Amazon CloudFront + Amazon S3 | Vite `dist/` bundle served by `server.ts` |
-| Amazon Cognito + Google OAuth | Firebase Auth (`signInWithPopup` in `src/lib/auth.tsx`) |
-| Amazon API Gateway + AWS Lambda | Node.js / Express 4 server (`server.ts`, port `3000`) |
+| Amazon CloudFront + Amazon S3 | Vite `dist/` bundle served by `server/index.ts` |
+| Amazon Cognito + Google OAuth | Firebase Auth (`signInWithPopup` in `src/app/providers/AuthProvider.tsx`) |
+| Amazon API Gateway + AWS Lambda | Node.js / Express 4 server (`server/`, port `3000`) |
 | Amazon Bedrock | Google Gemini API (`gemini-3-flash-preview` via `@google/genai`) |
 | Amazon DynamoDB | Cloud Firestore (`firebase-applet-config.json` & `firebase-blueprint.json`) |
-| Amazon EventBridge | `POST /api/intelligence/refresh` endpoint |
+| Amazon EventBridge | `POST /api/intelligence/refresh` endpoint (`server/routes/intelligence.routes.ts`) |
 | AWS IAM & Data Rules | `firestore.rules` (default-deny, auth gate, field validators) |
 | Amazon CloudWatch | Console & `handleFirestoreError` structured logging |
 
 ## Features & Routes
 
-All 13 routes are configured in [`src/App.tsx`](src/App.tsx) inside [`src/components/layout/Layout.tsx`](src/components/layout/Layout.tsx):
+All 13 routes are configured in [`src/app/routes.tsx`](src/app/routes.tsx) inside [`src/components/layout/Layout.tsx`](src/components/layout/Layout.tsx):
 
 | Route | Module | Component | Backing Layer |
 | --- | --- | --- | --- |
-| `/` | Home & National Fidelity | [`Home.tsx`](src/pages/Home.tsx) | Firestore `live_news` + metrics |
-| `/live-news` | Live Intelligence Feed | [`LiveNewsPage.tsx`](src/pages/LiveNewsPage.tsx) | Firestore `live_news` |
-| `/fairness` | Election Fairness Monitor | [`FairnessDashboard.tsx`](src/pages/FairnessDashboard.tsx) | Firestore `fairness_reports` + Gemini AI |
-| `/audit` | AI Stability Audit | [`EvaluationPage.tsx`](src/pages/EvaluationPage.tsx) | Static evaluation view (`82.84%`) |
-| `/chat` | AI Civic Assistant | [`ChatPage.tsx`](src/pages/ChatPage.tsx) | Gemini AI (`aiService.ts`, EN / HI / KN) |
-| `/detector` | Fake News Detector | [`NewsPage.tsx`](src/pages/NewsPage.tsx) | Gemini AI + Firestore `news_verifications` |
-| `/simulator` | Lok Sabha Simulator | [`SimulatorPage.tsx`](src/pages/SimulatorPage.tsx) | `POST /api/simulate` + Firestore `simulations` |
-| `/dashboard` | Analytics Dashboard | [`Dashboard.tsx`](src/pages/Dashboard.tsx) | Firestore aggregates + Recharts |
-| `/voter-assistant` | Voter Assistant | [`VoterPage.tsx`](src/pages/VoterPage.tsx) | `GET /api/voter-info` |
-| `/timeline` | Election Timeline | [`TimelinePage.tsx`](src/pages/TimelinePage.tsx) | `GET /api/timeline` |
-| `/guidelines` | Civic Guidelines | [`GuidelinesPage.tsx`](src/pages/GuidelinesPage.tsx) | MCC rules, cVIGIL & Helpline 1950 |
-| `/quiz` | Civic Quiz | [`QuizPage.tsx`](src/pages/QuizPage.tsx) | Firestore `users` & `score_logs` |
-| `/profile` | User Profile | [`ProfilePage.tsx`](src/pages/ProfilePage.tsx) | Firebase Auth + Firestore + Gemini AI |
+| `/` | Home & National Fidelity | [`HomePage.tsx`](src/features/home/pages/HomePage.tsx) | Firestore `live_news` + metrics |
+| `/live-news` | Live Intelligence Feed | [`LiveNewsPage.tsx`](src/features/intelligence/pages/LiveNewsPage.tsx) | Firestore `live_news` |
+| `/fairness` | Election Fairness Monitor | [`FairnessDashboardPage.tsx`](src/features/fairness/pages/FairnessDashboardPage.tsx) | Firestore `fairness_reports` + Gemini AI |
+| `/audit` | AI Stability Audit | [`EvaluationPage.tsx`](src/features/audit/pages/EvaluationPage.tsx) | Static evaluation view (`82.84%`) |
+| `/chat` | AI Civic Assistant | [`ChatPage.tsx`](src/features/assistant/pages/ChatPage.tsx) | Gemini AI (`aiService.ts`, EN / HI / KN) |
+| `/detector` | Fake News Detector | [`NewsDetectorPage.tsx`](src/features/fact-check/pages/NewsDetectorPage.tsx) | Gemini AI + Firestore `news_verifications` |
+| `/simulator` | Lok Sabha Simulator | [`SimulatorPage.tsx`](src/features/simulator/pages/SimulatorPage.tsx) | `POST /api/simulate` + Firestore `simulations` |
+| `/dashboard` | Analytics Dashboard | [`DashboardPage.tsx`](src/features/dashboard/pages/DashboardPage.tsx) | Firestore aggregates + Recharts |
+| `/voter-assistant` | Voter Assistant | [`VoterPage.tsx`](src/features/voter-guide/pages/VoterPage.tsx) | `GET /api/voter-info` |
+| `/timeline` | Election Timeline | [`TimelinePage.tsx`](src/features/timeline/pages/TimelinePage.tsx) | `GET /api/timeline` |
+| `/guidelines` | Civic Guidelines | [`GuidelinesPage.tsx`](src/features/guidelines/pages/GuidelinesPage.tsx) | MCC rules, cVIGIL & Helpline 1950 |
+| `/quiz` | Civic Quiz | [`QuizPage.tsx`](src/features/quiz/pages/QuizPage.tsx) | Firestore `users` & `score_logs` |
+| `/profile` | User Profile | [`ProfilePage.tsx`](src/features/profile/pages/ProfilePage.tsx) | Firebase Auth + Firestore + Gemini AI |
 
 ## Tech Stack
 
@@ -65,11 +65,11 @@ All 13 routes are configured in [`src/App.tsx`](src/App.tsx) inside [`src/compon
 | Frontend | React 19, TypeScript 5.8, Vite 6, React Router v7 |
 | Styling & UI | Tailwind CSS v4, shadcn/ui (`base-nova`), `@base-ui/react`, Geist Font |
 | Visualization | Recharts v3, Motion v12, Lucide React, `react-markdown`, Sonner |
-| Server | Node.js, Express 4 (`server.ts`), `tsx`, `dotenv` |
+| Server | Node.js, Express 4 (`server/`), `tsx`, `dotenv` |
 | AI Engine | Google Gemini API (`gemini-3-flash-preview`) via `@google/genai` v1.51 |
 | Auth & Database | Firebase JS SDK v12 (Google OAuth + Cloud Firestore) |
 
-## API Endpoints (`server.ts`)
+## API Endpoints (`server/routes/`)
 
 | Method | Endpoint | Description |
 | --- | --- | --- |
@@ -91,33 +91,75 @@ DemocraAI/
 ├── docs/
 │   ├── architecture.svg            # Vector AWS reference architecture diagram
 │   └── architecture.png            # High-resolution 2× PNG diagram
+├── server/
+│   ├── config/env.ts               # Server port & environment config
+│   ├── routes/                     # Express route handlers (/api/*)
+│   │   ├── index.ts                # API router aggregator
+│   │   ├── health.routes.ts
+│   │   ├── simulation.routes.ts
+│   │   ├── voter.routes.ts
+│   │   ├── timeline.routes.ts
+│   │   └── intelligence.routes.ts
+│   ├── services/                   # Server-side domain logic
+│   │   ├── simulation.service.ts
+│   │   ├── voter.service.ts
+│   │   ├── timeline.service.ts
+│   │   └── intelligence.service.ts
+│   └── index.ts                    # Express + Vite/static entry point
 ├── src/
+│   ├── app/
+│   │   ├── providers/
+│   │   │   └── AuthProvider.tsx    # Firebase Google OAuth context & useAuth
+│   │   ├── App.tsx                 # Root shell (providers, router, Toaster)
+│   │   └── routes.tsx              # Centralized route definitions
 │   ├── components/
-│   │   ├── charts/ElectionResultChart.tsx
-│   │   ├── layout/Layout.tsx       # Sidebar & mobile drawer navigation
+│   │   ├── layout/
+│   │   │   ├── Layout.tsx          # Responsive app shell
+│   │   │   ├── Sidebar.tsx         # Navigation rail & user score card
+│   │   │   └── navItems.ts         # Navigation metadata
 │   │   └── ui/                     # UI primitives (@base-ui/react + Tailwind v4)
+│   ├── config/
+│   │   ├── ai.ts                   # Shared Gemini client & model constant
+│   │   └── firebase.ts             # Firebase app, Auth & Firestore init
+│   ├── constants/
+│   │   └── india.ts                # States, parties, and election concepts
+│   ├── features/                   # Feature-based vertical slices
+│   │   ├── assistant/pages/ChatPage.tsx
+│   │   ├── audit/pages/EvaluationPage.tsx
+│   │   ├── dashboard/pages/DashboardPage.tsx
+│   │   ├── fact-check/pages/NewsDetectorPage.tsx
+│   │   ├── fairness/
+│   │   │   ├── pages/FairnessDashboardPage.tsx
+│   │   │   └── services/fairnessService.ts
+│   │   ├── guidelines/pages/GuidelinesPage.tsx
+│   │   ├── home/pages/HomePage.tsx
+│   │   ├── intelligence/pages/LiveNewsPage.tsx
+│   │   ├── profile/pages/ProfilePage.tsx
+│   │   ├── quiz/pages/QuizPage.tsx
+│   │   ├── simulator/
+│   │   │   ├── components/ElectionResultChart.tsx
+│   │   │   └── pages/SimulatorPage.tsx
+│   │   ├── timeline/pages/TimelinePage.tsx
+│   │   └── voter-guide/pages/VoterPage.tsx
 │   ├── lib/
-│   │   ├── aiService.ts            # civicAssistant & detectFakeNews
-│   │   ├── auth.tsx                # Firebase Google OAuth context
-│   │   ├── firebase.ts             # Firebase app, Auth & Firestore init
-│   │   ├── seedData.ts             # Demo data seeding helper
-│   │   └── utils.ts
-│   ├── pages/                      # 13 routed page components
+│   │   └── utils.ts                # Shared class-name helper (cn)
 │   ├── services/
-│   │   ├── api.ts                  # REST client for Express endpoints
-│   │   └── fairnessService.ts      # MCC fairness analyzer & report queries
-│   ├── types/index.ts
-│   ├── App.tsx
-│   ├── constants_india.ts
-│   ├── index.css
-│   └── main.tsx
+│   │   ├── aiService.ts            # civicAssistant, detectFakeNews, generateCivicInsight
+│   │   ├── apiClient.ts            # REST client for Express endpoints
+│   │   └── seedService.ts          # Demo data seeding helper
+│   ├── styles/
+│   │   └── index.css               # Tailwind v4 theme & base styles
+│   ├── types/
+│   │   └── index.ts                # Shared domain TypeScript interfaces
+│   └── main.tsx                    # React DOM entry point
 ├── .env.example
+├── components.json
 ├── firebase-applet-config.json
 ├── firebase-blueprint.json
 ├── firestore.rules
 ├── package.json
-├── server.ts
 ├── SYSTEM_DESIGN.md
+├── tsconfig.json
 └── vite.config.ts
 ```
 
@@ -147,9 +189,9 @@ npm run dev
 
 | Script | Command | Description |
 | --- | --- | --- |
-| `npm run dev` | `tsx server.ts` | Starts Express + Vite middleware on port `3000` |
+| `npm run dev` | `tsx server/index.ts` | Starts Express + Vite middleware on port `3000` |
 | `npm run build` | `vite build` | Builds the production SPA bundle into `dist/` |
 | `npm run preview` | `vite preview` | Previews the built `dist/` bundle |
 | `npm run lint` | `tsc --noEmit` | Runs TypeScript type checking |
 | `npm run clean` | `rm -rf dist` | Removes build output |
-| `npm start` | `node server.ts` | Production server entry point |
+| `npm start` | `node server/index.ts` | Production server entry point |
